@@ -29,6 +29,8 @@ The number of digits after the decimal point depends on the precision parameter.
 
 Note: The full range above is available for precisions up to 7. Because ticks are stored in an `Int64`, higher precisions cover a narrower range: with precision 8 the maximum value is around `4892-10-07`, and with the maximum precision of 9 digits (nanoseconds) the supported range is `1677-09-21 00:12:44` to `2262-04-11 23:47:16` in UTC.
 
+Note: Before version 26.7, the supported range was `[1900-01-01 00:00:00, 2299-12-31 23:59:59.999999999]` — the span covered by the internal date lookup table. Values outside that range were silently clamped to the nearest bound instead of being stored as given.
+
 ## Examples {#examples}
 
 1. Creating a table with `DateTime64`-type column and insert data into it:

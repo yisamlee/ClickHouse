@@ -202,7 +202,7 @@ SELECT CAST('2024-01-15', 'Date') AS d
 
 Stored as `Int32` (four bytes) representing the number of days ***before or after*** `1970-01-01`.
 
-Supported range of values: `[0000-01-01, 9999-12-31]`.
+Supported range of values: `[0000-01-01, 9999-12-31]`. Before version 26.7.4, this was `[1900-01-01, 2299-12-31]`.
 
 Sample underlying values for `Date32`:
 
@@ -276,7 +276,7 @@ The underlying `Int64` value of the `DateTime64` type can be interpreted as the 
 - `DateTime64(6)` - microseconds.
 - `DateTime64(9)` - nanoseconds.
 
-Supported range of values: `[0000-01-01 00:00:00, 9999-12-31 23:59:59.999999999]` (for precision up to 7; precision 8 and 9 are narrower, see the note below).
+Supported range of values: `[0000-01-01 00:00:00, 9999-12-31 23:59:59.999999999]` (for precision up to 7; precision 8 and 9 are narrower, see the note below). Before version 26.7, this was `[1900-01-01 00:00:00, 2299-12-31 23:59:59.999999999]`.
 
 Sample underlying values for `DateTime64`:
 

@@ -28,6 +28,8 @@ void registerDataTypeDate32(DataTypeFactory & factory)
             .description = R"DOCS_MD(
 A date. Supports the date range from `0000-01-01` to `9999-12-31`. Stored as a signed 32-bit integer in native byte order with the value representing the days since the Unix epoch: 0 represents `1970-01-01`, and negative values represent the days before `1970-01-01`.
 
+Note: Before version 26.7.4, the supported range was `[1900-01-01, 2299-12-31]` — the span covered by the internal date lookup table. Values outside that range were silently clamped to the nearest bound instead of being stored as given.
+
 **Examples**
 
 Creating a table with a `Date32`-type column and inserting data into it:
